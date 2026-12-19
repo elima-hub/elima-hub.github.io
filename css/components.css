@@ -325,8 +325,9 @@
 
 .about__photo {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4; /* proporción de foto carnet */
   object-fit: cover;
+  object-position: center top;
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }
