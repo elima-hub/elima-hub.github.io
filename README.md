@@ -70,6 +70,16 @@ Cada proyecto usa `nombre.png` (portada de la tarjeta) más `nombre-2.png`, `nom
 lo omite. Un proyecto con repositorio privado lleva `repoPrivado: true` y muestra
 "Repositorio privado" en lugar del enlace.
 
+Un proyecto con **varios repositorios** (por ejemplo backend y frontend) usa `repos`
+en lugar de `repo`, y la tarjeta y el modal muestran un botón por cada uno:
+
+```js
+repos: [
+  { etiqueta: "Backend", url: "https://github.com/..." },
+  { etiqueta: "Frontend", url: "https://github.com/..." }
+],
+```
+
 Comprimir antes de subir. Objetivo: menos de 400 KB por imagen.
 
 ---
@@ -88,7 +98,7 @@ JS como archivos separados.
 ## Decisiones técnicas
 
 - **Sin frameworks.** El sitio no justifica el peso ni la complejidad de React o
-  un generador estático. Todo el JavaScript suma menos de 300 líneas.
+  un generador estático. Todo el JavaScript suma poco más de 500 líneas.
 - **Un solo acento de color, dos calibraciones.** `#58A6FF` en oscuro y `#1A5FA8`
   en claro: mismo azul, ambos por encima de 4.5:1 de contraste (WCAG AA).
 - **Los proyectos son datos, no marcado.** Un solo lugar para editarlos.

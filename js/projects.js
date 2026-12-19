@@ -5,6 +5,35 @@
 
 const PROYECTOS = [
   {
+    id: "album",
+    nombre: "Álbum",
+    resumen:
+      "Galería de fotos full stack: una API REST con autenticación y roles, desplegada en Render, gestiona fotos y álbumes, y un cliente Angular permite iniciar sesión, buscar, paginar y subir fotos.",
+    problema:
+      "Construir una aplicación completa de punta a punta: una API que proteja los datos con autenticación y roles, y un cliente web que la consuma, donde solo el administrador puede eliminar fotos.",
+    rol: "Individual · backend, base de datos, Docker, despliegue y frontend",
+    anio: "2026",
+    estado: "terminado",
+    stack: ["NestJS", "Angular", "PostgreSQL", "TypeORM", "Docker", "TypeScript", "Render"],
+    caracteristicas: [
+      "API REST en NestJS con autenticación JWT (token Bearer) y control de acceso por roles",
+      "Persistencia en PostgreSQL con TypeORM; todo el entorno se levanta con un solo docker-compose.yml",
+      "Validación global con DTOs y pipes, seguridad con helmet y CORS, documentación con Swagger y API desplegada en Render",
+      "Cliente Angular con Bootstrap, interceptor, guard y signals: login, búsqueda, paginación, subida y eliminación de fotos (solo admin)",
+    ],
+    aprendizaje:
+      "Entendí cómo funciona un endpoint de principio a fin, desde que entra la petición hasta la respuesta: middleware, guards, pipes, filtros y manejo de errores. Aprendí a organizar una API en NestJS con módulos, controladores y servicios, a conectarla a PostgreSQL con TypeORM y a proteger los datos con DTOs, pipes de validación, JWT, helmet y CORS. Lo más difícil fue la autenticación y autorización: emitir y validar el token, proteger rutas con guards y restringir acciones por rol.",
+    repos: [
+      { etiqueta: "Backend", url: "https://github.com/elima-hub/album-api" },
+      { etiqueta: "Frontend", url: "https://github.com/elima-hub/proyecto-angular" },
+    ],
+    imagenes: [
+      "assets/img/proyectos/album.png",
+      "assets/img/proyectos/album-2.png",
+      "assets/img/proyectos/album-3.png",
+    ],
+  },
+  {
     id: "spare",
     nombre: "SPARE",
     resumen:
@@ -153,8 +182,17 @@ function escaparHtml(texto) {
   return div.innerHTML;
 }
 
-/* Enlace al repositorio, o etiqueta "Repositorio privado" si no es público. */
+/* Enlace al repositorio, o etiqueta "Repositorio privado" si no es público.
+   Si el proyecto tiene varios repos (p.repos), muestra un botón por cada uno. */
 function botonRepo(p, clases, texto) {
+  if (p.repos) {
+    return p.repos
+      .map(
+        (r) =>
+          `<a class="btn ${clases}" href="${r.url}" target="_blank" rel="noopener noreferrer">${ICON_CODE} ${texto === "Código" ? r.etiqueta : texto + " " + r.etiqueta.toLowerCase()}</a>`
+      )
+      .join("");
+  }
   if (p.repoPrivado) {
     return `<span class="btn ${clases} btn--disabled" aria-disabled="true">${ICON_LOCK} Repositorio privado</span>`;
   }
